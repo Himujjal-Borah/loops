@@ -1,0 +1,356 @@
+{
+  "name": "loops",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Form",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Upload",
+              "fieldType": "file"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.3,
+      "position": [
+        2880,
+        672
+      ],
+      "id": "8e0354c3-64b4-4556-9f87-f1340c0d9bc4",
+      "name": "On form submission",
+      "webhookId": "a699fbf1-4209-47c1-9aa3-3a5b783ac018"
+    },
+    {
+      "parameters": {
+        "binaryPropertyName": "Upload",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        3104,
+        672
+      ],
+      "id": "3a890c31-bfe5-486e-8e1d-da23b72e2d11",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "batchSize": 100,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        3328,
+        672
+      ],
+      "id": "aaa6d4b8-b03c-4368-8719-4d88082c8903",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "name": "Replace Me",
+      "typeVersion": 1,
+      "position": [
+        3552,
+        720
+      ],
+      "id": "9628e069-3d6c-43cd-99d8-14b310eb265e"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "0ed2459c-62fb-401c-92c7-b487f664c475",
+              "leftValue": "={{ $json.gender }}",
+              "rightValue": "Male",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3552,
+        528
+      ],
+      "id": "f44e63da-24a7-4fb9-8a67-b3e689248f4d",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1vTPMxLBoXGZcfN7dyriRX1a_qtNE8i3n7ntBH3QhZFA",
+          "mode": "list",
+          "cachedResultName": "Loops",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1vTPMxLBoXGZcfN7dyriRX1a_qtNE8i3n7ntBH3QhZFA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Male",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1vTPMxLBoXGZcfN7dyriRX1a_qtNE8i3n7ntBH3QhZFA/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Id": "={{ $json.id }}",
+            "Name": "={{ $json['Full Name'] }}",
+            "Email": "={{ $json.email }}",
+            "Gender": "={{ $json.gender }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Id",
+              "displayName": "Id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Gender",
+              "displayName": "Gender",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3776,
+        432
+      ],
+      "id": "e5c4225f-310f-4c1d-9172-2b10e3468416",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "06CEIgz2vkSjodBY",
+          "name": "Google Sheets account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1vTPMxLBoXGZcfN7dyriRX1a_qtNE8i3n7ntBH3QhZFA",
+          "mode": "list",
+          "cachedResultName": "Loops",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1vTPMxLBoXGZcfN7dyriRX1a_qtNE8i3n7ntBH3QhZFA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1888637680,
+          "mode": "list",
+          "cachedResultName": "Female",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1vTPMxLBoXGZcfN7dyriRX1a_qtNE8i3n7ntBH3QhZFA/edit#gid=1888637680"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Id": "={{ $json.id }}",
+            "Name": "={{ $json['Full Name'] }}",
+            "Email": "={{ $json.email }}",
+            "Gender": "={{ $json.gender }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Id",
+              "displayName": "Id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Gender",
+              "displayName": "Gender",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3776,
+        624
+      ],
+      "id": "834bef6a-d9c9-4ea5-a73a-d00ce389894d",
+      "name": "Append row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "06CEIgz2vkSjodBY",
+          "name": "Google Sheets account 3"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Replace Me",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Replace Me": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Append row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "b47a86cf-582e-4639-af6a-665b2c86df5a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "7a25a0f471046aa79c17fba7d484d4c64893efc5c87f7037428c18f4bb8f727d"
+  },
+  "id": "MeOFsweZR1Zwzhd4",
+  "tags": []
+}
